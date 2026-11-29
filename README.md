@@ -1,0 +1,77 @@
+# K2I Voice Box
+
+*English below.*
+
+Fuente para OBS Studio con la **caja de voz de un auto parlante de los 80**: tres columnas de LEDs que suben y bajan con tu voz, sobre un panel de acrílico ahumado con scanlines y curvatura CRT, e indicadores **NORMAL / AUTO / PURSUIT**.
+
+Escucha directamente una fuente de audio (tu micrófono): no hace falta ningún otro plugin.
+
+- **Fuente de audio:** el micrófono que mueve los LEDs.
+- **Piso de ruido** (dB): lo que suene por debajo deja los LEDs apagados.
+- **Sensibilidad:** qué tanto suben los LEDs con tu voz.
+- **Caída** (ms): cuánto tardan en bajar después de un sonido, como un vúmetro. Suben rápido siempre.
+- **Simular voz (modo demo):** habla sola, sin micrófono, con su propia velocidad.
+- **Modo activo** y **mostrar indicadores**. Con atajos de teclado (Ajustes → Atajos, bajo el nombre de la fuente) cambias entre NORMAL, AUTO, PURSUIT y ningún modo en vivo.
+- **Color de los LEDs** (rojo KITT por defecto, ámbar para KARR), **escala**, **brillo**, **scanlines**, **curvatura CRT** y **opacidad del panel** (0 deja solo los LEDs, sobre transparente).
+
+También existe como shader para obs-shaderfilter en [obs-retro-tv](https://github.com/hjmeneses/obs-retro-tv), si no quieres instalar un plugin.
+
+**Estado:** versión 0.1.0, compilada para OBS 33. Probada en Windows; los paquetes de macOS y Ubuntu salen del mismo código pero no se han probado.
+
+## Descarga e instalación
+
+Descarga el último [release](https://github.com/hjmeneses/k2i-voicebox/releases/latest) (compilado para OBS 33):
+
+- **Windows:** con OBS cerrado, descomprime el `.zip` en `C:\ProgramData\obs-studio\plugins`.
+- **Ubuntu:** `sudo apt install ./k2i-voicebox-<versión>-x86_64-linux-gnu.deb`.
+- **macOS:** instala el `.pkg`.
+
+En una escena: **+ → Caja de voz K2I**. Desmarca **Simular voz** y elige tu micrófono.
+
+## Compilar
+
+Requiere CMake 3.28+ y Visual Studio 2022 con C++.
+
+```powershell
+cmake --preset windows-x64
+cmake --build --preset windows-x64
+cmake --install build_x64 --config RelWithDebInfo --prefix release
+```
+
+## Transparencia y uso de IA
+
+Siguiendo las [directrices de recursos de OBS](https://obsproject.com/forum/resources/) y la [política de IA de OBS Studio](https://github.com/obsproject/obs-studio/blob/master/CONTRIBUTING.md#aimachine-learning-policy):
+
+- **Asistencia de IA:** Este plugin se desarrolló con apoyo de asistentes de programación de IA para la implementación en C, el shader GPU, el CI multiplataforma y la documentación, bajo dirección, revisión y pruebas del autor.
+- **Verificación y pruebas:** Compilado en CI para Windows, macOS y Ubuntu, y probado en vivo en OBS Studio 33 en Windows (los paquetes de macOS y Ubuntu salen del mismo código sin pruebas en hardware).
+
+---
+
+## English
+
+An OBS Studio source with an **80s talking-car voice box**: three LED columns that rise and fall with your voice, on a smoked acrylic panel with scanlines and CRT curvature, plus **NORMAL / AUTO / PURSUIT** indicators.
+
+It listens to an audio source (your microphone) directly: no other plugin needed.
+
+- **Audio source:** the microphone that drives the LEDs.
+- **Noise floor** (dB): anything quieter leaves the LEDs off.
+- **Sensitivity:** how high the LEDs climb with your voice.
+- **Fall time** (ms): how long they take to come down after a sound, like a VU meter. They always rise fast.
+- **Simulate voice (demo mode):** talks on its own, without a microphone, at its own speed.
+- **Active mode** and **show indicators**. Hotkeys (Settings → Hotkeys, under the source's name) switch between NORMAL, AUTO, PURSUIT and no mode live.
+- **LED color** (KITT red by default, amber for KARR), **scale**, **glow**, **scanlines**, **CRT curvature** and **panel opacity** (0 leaves only the LEDs, over transparency).
+
+It also exists as an obs-shaderfilter shader in [obs-retro-tv](https://github.com/hjmeneses/obs-retro-tv), if you'd rather not install a plugin.
+
+**Download:** [latest release](https://github.com/hjmeneses/k2i-voicebox/releases/latest) (built for OBS 33; tested on Windows, macOS and Ubuntu packages untested). Windows: with OBS closed, extract the zip into `C:\ProgramData\obs-studio\plugins`. Ubuntu: `sudo apt install ./k2i-voicebox-<version>-x86_64-linux-gnu.deb`. macOS: install the `.pkg`. Then **+ → K2I Voice Box** in a scene, untick **Simulate voice** and pick your microphone. Build with the commands above.
+
+### Development Transparency & AI Disclosure
+
+In compliance with the [OBS Project Resource Guidelines](https://obsproject.com/forum/resources/) and the [OBS AI/Machine Learning Policy](https://github.com/obsproject/obs-studio/blob/master/CONTRIBUTING.md#aimachine-learning-policy):
+
+- **AI Assistance:** This plugin was developed with the assistance of AI coding tools for C implementation, the GPU shader, cross-platform CI, and documentation, under the author's direction, review, and testing.
+- **Verification & Testing:** Built in CI for Windows, macOS, and Ubuntu, and tested live in OBS Studio 33 on Windows (macOS and Ubuntu packages are built from the same code and untested on hardware).
+
+## License
+
+GPL-2.0, like the OBS plugin template it is based on.

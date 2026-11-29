@@ -1,0 +1,177 @@
+// K2I Voice Box: el panel de la caja de voz con sus tres columnas de LEDs e indicadores de modo.
+// El nivel llega ya calculado desde el plugin (micrófono o voz simulada).
+
+uniform float4x4 ViewProj;
+uniform float2 size;          // tamaño de la fuente en px
+uniform float nivel;          // 0..1
+uniform float tiempo;         // segundos, para la variación de las columnas laterales
+uniform bool demo;            // voz simulada: las columnas laterales varían un poco
+uniform bool mostrar_botones;
+uniform int modo_operacion;   // 0 ninguno, 1 normal, 2 auto, 3 pursuit
+uniform float4 color_led;
+uniform float escala;
+uniform float intensidad_brillo;
+uniform float intensidad_scanlines;
+uniform float curvatura_crt;
+uniform float opacidad_fondo;
+
+struct VertData {
+	float4 pos : POSITION;
+	float2 uv  : TEXCOORD0;
+};
+
+VertData VSDefault(VertData v_in)
+{
+	VertData v_out;
+	v_out.pos = mul(float4(v_in.pos.xyz, 1.0), ViewProj);
+	v_out.uv  = v_in.uv;
+	return v_out;
+}
+
+float sdRoundBox(float2 p, float2 b, float r)
+{
+	float2 q = abs(p) - b + r;
+	return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+}
+
+// Color de cada indicador (sin arreglos locales: OpenGL no los convierte bien)
+float3 colorBoton(int b)
+{
+	if (b == 0)
+		return float3(0.08, 0.95, 0.32); // NORMAL (verde)
+	if (b == 1)
+		return float3(1.00, 0.65, 0.05); // AUTO (ámbar)
+	return float3(1.00, 0.10, 0.08);         // PURSUIT (rojo)
+}
+
+float4 PSDraw(VertData v_in) : TARGET
+{
+	// 1. Curvatura CRT opcional
+	float2 uv = v_in.uv;
+	if (curvatura_crt > 0.001) {
+		float2 cc = uv - 0.5;
+		float dist2 = dot(cc, cc);
+		uv = uv + cc * dist2 * curvatura_crt;
+	}
+	float en_pantalla = step(0.0, uv.x) * step(uv.x, 1.0) * step(0.0, uv.y) * step(uv.y, 1.0);
+
+	// 2. Coordenadas centradas con corrección de aspecto
+	float aspect = size.x / max(size.y, 1.0);
+	float2 p = (uv - 0.5) * float2(aspect, 1.0) / max(escala, 0.1);
+
+	float amp_base = saturate(nivel);
+	float y_offset = mostrar_botones ? -0.065 : 0.0;
+	float2 pv = float2(p.x, p.y - y_offset);
+
+	// 3. Fondo tipo acrílico ahumado con viñeta
+	float vig = 1.0 - dot((uv - 0.5) * 1.25, (uv - 0.5) * 1.25);
+	float3 fondo_panel = float3(0.015, 0.012, 0.014) * clamp(vig, 0.25, 1.0);
+
+	// 4. Las 3 columnas de LEDs
+	float3 leds_color = float3(0.0, 0.0, 0.0);
+	float3 leds_glow = float3(0.0, 0.0, 0.0);
+
+	float col_spacing = 0.195;
+	float step_y = 0.041;
+	float2 led_half_size = float2(0.072, step_y * 0.34);
+	float led_radius = 0.007;
+
+	float3 hot_core = lerp(color_led.rgb, float3(1.0, 0.92, 0.85), 0.72);
+	float3 superficie_apagada = color_led.rgb * 0.075 + float3(0.01, 0.005, 0.005);
+
+	for (int c = -1; c <= 1; c++) {
+		float col_x = float(c) * col_spacing;
+		float max_idx = (c == 0) ? 8.0 : 6.0; // 16 LEDs al centro, 12 a los lados
+
+		float col_amp = amp_base;
+		if (c != 0) {
+			float var_lat = demo ? (0.92 + 0.08 * sin(tiempo * 9.5 + float(c) * 1.7)) : 1.0;
+			col_amp = saturate(amp_base * 0.74 * var_lat);
+		}
+
+		// Halo amplio desde la barra completa de LEDs encendidos
+		float encendidos = 0.0;
+		for (int i = 0; i < 8; i++) {
+			if (float(i) < max_idx) {
+				float pos_i = (float(i) + 0.5) / max_idx;
+				encendidos += smoothstep(pos_i - 0.06, pos_i + 0.04, col_amp);
+			}
+		}
+		float alto_barra = max(encendidos - 0.5, 0.0) * step_y + led_half_size.y;
+		float d_barra = sdRoundBox(float2(pv.x - col_x, pv.y), float2(led_half_size.x, alto_barra), led_radius);
+		leds_glow += color_led.rgb * exp(-max(d_barra, 0.0) * 9.5) * 0.22 * saturate(encendidos) *
+			     intensidad_brillo;
+
+		// Fila más cercana y tres hacia cada lado, para que el halo cercano no se corte
+		float j0 = floor(pv.y / step_y);
+		for (int k = -3; k <= 3; k++) {
+			float j = j0 + float(k);
+			if (j < -max_idx || j > max_idx - 1.0)
+				continue;
+
+			float idx = (j >= 0.0) ? j : (-j - 1.0);
+			float led_center_y = (j + 0.5) * step_y;
+
+			float2 local_p = float2(pv.x - col_x, pv.y - led_center_y);
+			float d = sdRoundBox(local_p, led_half_size, led_radius);
+
+			float led_pos = (idx + 0.5) / max_idx;
+			float lit = smoothstep(led_pos - 0.06, led_pos + 0.04, col_amp);
+			float mask = 1.0 - smoothstep(-0.002, 0.003, d);
+
+			float2 rel = local_p / led_half_size;
+			float centro_led = exp(-dot(rel, rel) * 1.35);
+			float3 superficie_encendida = lerp(color_led.rgb * 1.15, hot_core * 1.35, centro_led);
+
+			leds_color += mask * lerp(superficie_apagada, superficie_encendida, lit);
+			leds_glow += color_led.rgb * exp(-max(d, 0.0) * 28.0) * 0.55 * lit * intensidad_brillo;
+		}
+	}
+
+	// 5. Indicadores de modo (NORMAL / AUTO / PURSUIT)
+	float3 botones_color = float3(0.0, 0.0, 0.0);
+	if (mostrar_botones) {
+		float btn_y = 0.365;
+		float2 btn_size = float2(0.072, 0.042);
+
+		for (int b = 0; b < 3; b++) {
+			float bx = float(b - 1) * col_spacing;
+			float2 bp = float2(p.x - bx, p.y - btn_y);
+			float db = sdRoundBox(bp, btn_size, 0.008);
+
+			float activo = (modo_operacion == (b + 1)) ? 1.0 : 0.0;
+			float cuerpo = 1.0 - smoothstep(-0.002, 0.003, db);
+			float borde = smoothstep(-0.011, -0.005, db) * cuerpo;
+			float brillo_btn = lerp(0.10, 1.0, activo);
+
+			float3 col_b = colorBoton(b);
+			float3 relleno = lerp(col_b * 0.45, lerp(col_b, float3(1.0, 0.96, 0.9), 0.35), borde);
+			botones_color += cuerpo * relleno * brillo_btn;
+			botones_color += col_b * exp(-max(db, 0.0) * 24.0) * 0.45 * activo * intensidad_brillo;
+		}
+	}
+
+	// 6. Composición sobre transparente: panel con su opacidad, luces sumadas encima
+	float scan_mult = 1.0;
+	if (intensidad_scanlines > 0.001) {
+		float scan = sin(uv.y * size.y * 3.14159) * 0.5 + 0.5;
+		scan_mult = lerp(1.0, 0.55 + 0.45 * scan, intensidad_scanlines);
+	}
+
+	float3 luces = (leds_color + leds_glow + botones_color) * en_pantalla * scan_mult;
+	float a_panel = opacidad_fondo * en_pantalla;
+	float3 premult = fondo_panel * scan_mult * a_panel + luces;
+	float a = saturate(a_panel + length(luces));
+	if (a <= 0.0001)
+		return float4(0.0, 0.0, 0.0, 0.0);
+	return float4(premult / a, a);
+}
+
+technique Draw
+{
+	pass
+	{
+		vertex_shader = VSDefault(v_in);
+		pixel_shader  = PSDraw(v_in);
+	}
+}
