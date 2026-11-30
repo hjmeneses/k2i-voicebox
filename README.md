@@ -40,7 +40,9 @@ cmake --install build_x64 --config RelWithDebInfo --prefix release
 
 ## macOS y Linux
 
-El plugin se compila en CI para macOS y Ubuntu con cada cambio. Además, su efecto de GPU (`data/effects/voicebox.effect`) se revisó sin abrir OBS con la misma traducción a GLSL que hace OBS en macOS y Linux, compilando el resultado con glslang (el compilador de referencia de OpenGL), y con el compilador de Direct3D: compila en los dos. Falta probarlo en una Mac o en Linux de verdad; si algo se ve distinto ahí, abre un issue.
+El plugin se compila en CI para macOS y Ubuntu con cada cambio. Además, su efecto de GPU (`data/effects/voicebox.effect`) se revisó sin abrir OBS con la misma traducción a GLSL que hace OBS en macOS y Linux, compilando el resultado con glslang (el compilador de referencia de OpenGL), y con el compilador de Direct3D: compila en los dos. También se probó en OBS 33 real. El efecto carga sin errores en OpenGL y en Direct3D en Windows, y en OpenGL con Mesa en Ubuntu 26.04 (WSL). En ese Ubuntu el plugin se instaló con el `.deb` de la release, OBS lo cargó y en las capturas se ven las barras y las luces. Falta probarlo en una Mac; si algo se ve distinto ahí, abre un issue.
+
+En Linux, el `.deb` instala en `/usr`, donde busca plugins el OBS del PPA de Ubuntu (`ppa:obsproject/obs-studio`). El `.deb` de OBS que se publica en GitHub instala en `/usr/local` y no busca en `/usr`. Con ese OBS, enlaza `/usr/lib/x86_64-linux-gnu/obs-plugins/k2i-voicebox.so` en `/usr/local/lib/x86_64-linux-gnu/obs-plugins/` y `/usr/share/obs/obs-plugins/k2i-voicebox` en `/usr/local/share/obs/obs-plugins/`.
 
 ## Transparencia y uso de IA
 
@@ -71,7 +73,9 @@ It also exists as an obs-shaderfilter shader in [obs-retro-tv](https://github.co
 
 ### macOS and Linux
 
-The plugin is built in CI for macOS and Ubuntu on every change. Its GPU effect (`data/effects/voicebox.effect`) was also checked without opening OBS, using the same GLSL translation OBS performs on macOS and Linux and compiling the result with glslang (the OpenGL reference compiler), as well as with the Direct3D compiler: it compiles on both. It still needs a try on a real Mac or Linux machine; if something looks different there, please open an issue.
+The plugin is built in CI for macOS and Ubuntu on every change. Its GPU effect (`data/effects/voicebox.effect`) was also checked without opening OBS, using the same GLSL translation OBS performs on macOS and Linux and compiling the result with glslang (the OpenGL reference compiler), as well as with the Direct3D compiler: it compiles on both. It was also tried in real OBS 33. The effect loads without errors on OpenGL and Direct3D on Windows, and on OpenGL with Mesa on Ubuntu 26.04 (WSL). On that Ubuntu the plugin was installed from the release `.deb`, OBS loaded it, and the screenshots show the bars and lights. It still needs a try on a Mac; if something looks different there, please open an issue.
+
+On Linux, the `.deb` installs to `/usr`, where the OBS from the Ubuntu PPA (`ppa:obsproject/obs-studio`) looks for plugins. The OBS `.deb` published on GitHub installs to `/usr/local` and doesn't look in `/usr`. With that OBS, link `/usr/lib/x86_64-linux-gnu/obs-plugins/k2i-voicebox.so` into `/usr/local/lib/x86_64-linux-gnu/obs-plugins/` and `/usr/share/obs/obs-plugins/k2i-voicebox` into `/usr/local/share/obs/obs-plugins/`.
 
 ### Development Transparency & AI Disclosure
 
