@@ -38,6 +38,10 @@ cmake --build --preset windows-x64
 cmake --install build_x64 --config RelWithDebInfo --prefix release
 ```
 
+## macOS y Linux
+
+El plugin se compila en CI para macOS y Ubuntu con cada cambio. Además, su efecto de GPU (`data/effects/voicebox.effect`) se revisó sin abrir OBS con la misma traducción a GLSL que hace OBS en macOS y Linux, compilando el resultado con glslang (el compilador de referencia de OpenGL), y con el compilador de Direct3D: compila en los dos. Falta probarlo en una Mac o en Linux de verdad; si algo se ve distinto ahí, abre un issue.
+
 ## Transparencia y uso de IA
 
 Siguiendo las [directrices de recursos de OBS](https://obsproject.com/forum/resources/) y la [política de IA de OBS Studio](https://github.com/obsproject/obs-studio/blob/master/CONTRIBUTING.md#aimachine-learning-policy):
@@ -64,6 +68,10 @@ It listens to an audio source (your microphone) directly: no other plugin needed
 It also exists as an obs-shaderfilter shader in [obs-retro-tv](https://github.com/hjmeneses/obs-retro-tv), if you'd rather not install a plugin.
 
 **Download:** [latest release](https://github.com/hjmeneses/k2i-voicebox/releases/latest) (built for OBS 33; tested on Windows, macOS and Ubuntu packages untested). Windows: with OBS closed, extract the zip into `C:\ProgramData\obs-studio\plugins`. Ubuntu: `sudo apt install ./k2i-voicebox-<version>-x86_64-linux-gnu.deb`. macOS: install the `.pkg`. Then **+ → K2I Voice Box** in a scene, untick **Simulate voice** and pick your microphone. Build with the commands above.
+
+### macOS and Linux
+
+The plugin is built in CI for macOS and Ubuntu on every change. Its GPU effect (`data/effects/voicebox.effect`) was also checked without opening OBS, using the same GLSL translation OBS performs on macOS and Linux and compiling the result with glslang (the OpenGL reference compiler), as well as with the Direct3D compiler: it compiles on both. It still needs a try on a real Mac or Linux machine; if something looks different there, please open an issue.
 
 ### Development Transparency & AI Disclosure
 
