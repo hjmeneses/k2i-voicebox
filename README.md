@@ -1,10 +1,12 @@
 # K2I Voice Box
 
-*English below.*
+*[English below](#english)*
 
 Fuente para OBS Studio con la **caja de voz de un auto parlante de los 80**: tres columnas de LEDs que suben y bajan con tu voz, sobre un panel de acrílico ahumado con scanlines y curvatura CRT, e indicadores **NORMAL / AUTO / PURSUIT**.
 
 Escucha directamente una fuente de audio (tu micrófono): no hace falta ningún otro plugin.
+
+![Caja de voz en modo demo: tres columnas de LEDs rojos y el indicador AUTO encendido](images/voicebox.png)
 
 - **Fuente de audio:** el micrófono que mueve los LEDs.
 - **Piso de ruido** (dB): lo que suene por debajo deja los LEDs apagados.
@@ -16,7 +18,7 @@ Escucha directamente una fuente de audio (tu micrófono): no hace falta ningún 
 
 También existe como shader para obs-shaderfilter en [obs-retro-tv](https://github.com/hjmeneses/obs-retro-tv), si no quieres instalar un plugin.
 
-**Estado:** versión 0.1.0, compilada para OBS 33. Probada en Windows; los paquetes de macOS y Ubuntu salen del mismo código pero no se han probado.
+**Estado:** versión 0.1.0, compilada para OBS 33. Probada en Windows y en Ubuntu 26.04 (WSL); el paquete de macOS sale del mismo código pero no se ha probado.
 
 ## Descarga e instalación
 
@@ -49,40 +51,62 @@ En Linux, el `.deb` instala en `/usr`, donde busca plugins el OBS del PPA de Ubu
 Siguiendo las [directrices de recursos de OBS](https://obsproject.com/forum/resources/) y la [política de IA de OBS Studio](https://github.com/obsproject/obs-studio/blob/master/CONTRIBUTING.md#aimachine-learning-policy):
 
 - **Asistencia de IA:** Este plugin se desarrolló con apoyo de asistentes de programación de IA para la implementación en C, el shader GPU, el CI multiplataforma y la documentación, bajo dirección, revisión y pruebas del autor.
-- **Verificación y pruebas:** Compilado en CI para Windows, macOS y Ubuntu, y probado en vivo en OBS Studio 33 en Windows (los paquetes de macOS y Ubuntu salen del mismo código sin pruebas en hardware).
+- **Verificación y pruebas:** Compilado en CI para Windows, macOS y Ubuntu, y probado en vivo en OBS Studio 33 en Windows y en Ubuntu 26.04 (WSL) (el paquete de macOS sale del mismo código sin pruebas en hardware).
 
 ---
 
 ## English
 
-An OBS Studio source with an **80s talking-car voice box**: three LED columns that rise and fall with your voice, on a smoked acrylic panel with scanlines and CRT curvature, plus **NORMAL / AUTO / PURSUIT** indicators.
+An OBS Studio source with the **voice box of an 80s talking car**: three LED columns that rise and fall with your voice, on a smoked acrylic panel with scanlines and CRT curvature, and **NORMAL / AUTO / PURSUIT** indicators.
 
 It listens to an audio source (your microphone) directly: no other plugin needed.
+
+![Voice box in demo mode: three columns of red LEDs and the AUTO indicator lit](images/voicebox.png)
 
 - **Audio source:** the microphone that drives the LEDs.
 - **Noise floor** (dB): anything quieter leaves the LEDs off.
 - **Sensitivity:** how high the LEDs climb with your voice.
 - **Fall time** (ms): how long they take to come down after a sound, like a VU meter. They always rise fast.
 - **Simulate voice (demo mode):** talks on its own, without a microphone, at its own speed.
-- **Active mode** and **show indicators**. Hotkeys (Settings → Hotkeys, under the source's name) switch between NORMAL, AUTO, PURSUIT and no mode live.
+- **Active mode** and **show indicators**. With hotkeys (Settings → Hotkeys, under the source's name) you switch between NORMAL, AUTO, PURSUIT and no mode live.
 - **LED color** (KITT red by default, amber for KARR), **scale**, **glow**, **scanlines**, **CRT curvature** and **panel opacity** (0 leaves only the LEDs, over transparency).
 
-It also exists as an obs-shaderfilter shader in [obs-retro-tv](https://github.com/hjmeneses/obs-retro-tv), if you'd rather not install a plugin.
+It also exists as a shader for obs-shaderfilter in [obs-retro-tv](https://github.com/hjmeneses/obs-retro-tv), if you would rather not install a plugin.
 
-**Download:** [latest release](https://github.com/hjmeneses/k2i-voicebox/releases/latest) (built for OBS 33; tested on Windows, macOS and Ubuntu packages untested). Windows: with OBS closed, extract the zip into `C:\ProgramData\obs-studio\plugins`. Ubuntu: `sudo apt install ./k2i-voicebox-<version>-x86_64-linux-gnu.deb`. macOS: install the `.pkg`. Then **+ → K2I Voice Box** in a scene, untick **Simulate voice** and pick your microphone. Build with the commands above.
+**Status:** version 0.1.0, built for OBS 33. Tested on Windows and on Ubuntu 26.04 (WSL); the macOS package is built from the same code but untested.
+
+### Download and install
+
+Download the latest [release](https://github.com/hjmeneses/k2i-voicebox/releases/latest) (built for OBS 33):
+
+- **Windows:** with OBS closed, unzip the `.zip` into `C:\ProgramData\obs-studio\plugins`.
+- **Ubuntu:** `sudo apt install ./k2i-voicebox-<version>-x86_64-linux-gnu.deb`.
+- **macOS:** install the `.pkg`.
+
+In a scene: **+ → K2I Voice Box**. Untick **Simulate voice** and pick your microphone.
+
+### Build
+
+Requires CMake 3.28+ and Visual Studio 2022 with C++.
+
+```powershell
+cmake --preset windows-x64
+cmake --build --preset windows-x64
+cmake --install build_x64 --config RelWithDebInfo --prefix release
+```
 
 ### macOS and Linux
 
-The plugin is built in CI for macOS and Ubuntu on every change. Its GPU effect (`data/effects/voicebox.effect`) was also checked without opening OBS, using the same GLSL translation OBS performs on macOS and Linux and compiling the result with glslang (the OpenGL reference compiler), as well as with the Direct3D compiler: it compiles on both. It was also tried in real OBS 33. The effect loads without errors on OpenGL and Direct3D on Windows, and on OpenGL with Mesa on Ubuntu 26.04 (WSL). On that Ubuntu the plugin was installed from the release `.deb`, OBS loaded it, and the screenshots show the bars and lights. It still needs a try on a Mac; if something looks different there, please open an issue.
+The plugin is built in CI for macOS and Ubuntu on every change. Its GPU effect (`data/effects/voicebox.effect`) was also checked without opening OBS, using the same GLSL translation OBS performs on macOS and Linux and compiling the result with glslang (the OpenGL reference compiler), as well as with the Direct3D compiler: it compiles on both. It was also tried in real OBS 33. The effect loads without errors on OpenGL and Direct3D on Windows, and on OpenGL with Mesa on Ubuntu 26.04 (WSL). On that Ubuntu the plugin was installed from the release `.deb`, OBS loaded it, and the bars and lights show in the captures. It still needs a try on a Mac; if something looks different there, please open an issue.
 
-On Linux, the `.deb` installs to `/usr`, where the OBS from the Ubuntu PPA (`ppa:obsproject/obs-studio`) looks for plugins. The OBS `.deb` published on GitHub installs to `/usr/local` and doesn't look in `/usr`. With that OBS, link `/usr/lib/x86_64-linux-gnu/obs-plugins/k2i-voicebox.so` into `/usr/local/lib/x86_64-linux-gnu/obs-plugins/` and `/usr/share/obs/obs-plugins/k2i-voicebox` into `/usr/local/share/obs/obs-plugins/`.
+On Linux, the `.deb` installs to `/usr`, where the OBS from the Ubuntu PPA (`ppa:obsproject/obs-studio`) looks for plugins. The OBS `.deb` published on GitHub installs to `/usr/local` and does not look in `/usr`. With that OBS, link `/usr/lib/x86_64-linux-gnu/obs-plugins/k2i-voicebox.so` into `/usr/local/lib/x86_64-linux-gnu/obs-plugins/` and `/usr/share/obs/obs-plugins/k2i-voicebox` into `/usr/local/share/obs/obs-plugins/`.
 
 ### Development Transparency & AI Disclosure
 
 In compliance with the [OBS Project Resource Guidelines](https://obsproject.com/forum/resources/) and the [OBS AI/Machine Learning Policy](https://github.com/obsproject/obs-studio/blob/master/CONTRIBUTING.md#aimachine-learning-policy):
 
 - **AI Assistance:** This plugin was developed with the assistance of AI coding tools for C implementation, the GPU shader, cross-platform CI, and documentation, under the author's direction, review, and testing.
-- **Verification & Testing:** Built in CI for Windows, macOS, and Ubuntu, and tested live in OBS Studio 33 on Windows (macOS and Ubuntu packages are built from the same code and untested on hardware).
+- **Verification & Testing:** Built in CI for Windows, macOS, and Ubuntu, and tested live in OBS Studio 33 on Windows and on Ubuntu 26.04 (WSL) (the macOS package is built from the same code and untested on hardware).
 
 ## License
 
