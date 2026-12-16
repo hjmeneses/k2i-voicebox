@@ -1,0 +1,16 @@
+{
+  "display_name": "K2I Voice Box",
+  "id": "com.github.hjmeneses.k2i-voicebox",
+  "version": "@PLUGIN_VERSION@",
+  "authors": ["hjmeneses"],
+  "name": "k2i-voicebox",
+  "description": "OBS source: an 80s talking-car voice box, three LED columns driven by your microphone",
+  "os_arch": "windows-x64, macos, ubuntu-x86_64",
+  "urls": {
+    "repository": "https://github.com/hjmeneses/k2i-voicebox",
+    "website": "https://github.com/hjmeneses/k2i-voicebox",
+    "support": "https://github.com/hjmeneses/k2i-voicebox/issues"
+  },
+  "has_banner": false,
+  "has_icon": false
+}
