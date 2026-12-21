@@ -13,12 +13,12 @@ Escucha directamente una fuente de audio (tu micrófono): no hace falta ningún 
 - **Sensibilidad:** qué tanto suben los LEDs con tu voz.
 - **Caída** (ms): cuánto tardan en bajar después de un sonido, como un vúmetro. Suben rápido siempre.
 - **Simular voz (modo demo):** habla sola, sin micrófono, con su propia velocidad.
-- **Modo activo** y **mostrar indicadores**. Con atajos de teclado (Ajustes → Atajos, bajo el nombre de la fuente) cambias entre NORMAL, AUTO, PURSUIT y ningún modo en vivo.
+- **Modo activo** y **mostrar indicadores**. Con atajos de teclado (Ajustes → Atajos, bajo el nombre de la fuente) cambias entre NORMAL, AUTO, PURSUIT y ningún modo en vivo. Cada botón lleva su nombre escrito.
 - **Color de los LEDs** (rojo KITT por defecto, ámbar para KARR), **escala**, **brillo**, **scanlines**, **curvatura CRT** y **opacidad del panel** (0 deja solo los LEDs, sobre transparente).
 
 También existe como shader para obs-shaderfilter en [Schnusky Retro TV](https://github.com/hjmeneses/schnusky-retro-tv), si no quieres instalar un plugin.
 
-**Estado:** versión 0.1.0, compilada para OBS 33. Probada en Windows y en Ubuntu 26.04 (WSL); el paquete de macOS sale del mismo código pero no se ha probado.
+**Estado:** versión 0.1.1, compilada para OBS 33. Probada en Windows y en Ubuntu 26.04 (WSL); el paquete de macOS sale del mismo código pero no se ha probado.
 
 ## Descarga e instalación
 
@@ -68,12 +68,12 @@ It listens to an audio source (your microphone) directly: no other plugin needed
 - **Sensitivity:** how high the LEDs climb with your voice.
 - **Fall time** (ms): how long they take to come down after a sound, like a VU meter. They always rise fast.
 - **Simulate voice (demo mode):** talks on its own, without a microphone, at its own speed.
-- **Active mode** and **show indicators**. With hotkeys (Settings → Hotkeys, under the source's name) you switch between NORMAL, AUTO, PURSUIT and no mode live.
+- **Active mode** and **show indicators**. With hotkeys (Settings → Hotkeys, under the source's name) you switch between NORMAL, AUTO, PURSUIT and no mode live. Each button has its name written on it.
 - **LED color** (KITT red by default, amber for KARR), **scale**, **glow**, **scanlines**, **CRT curvature** and **panel opacity** (0 leaves only the LEDs, over transparency).
 
 It also exists as a shader for obs-shaderfilter in [Schnusky Retro TV](https://github.com/hjmeneses/schnusky-retro-tv), if you would rather not install a plugin.
 
-**Status:** version 0.1.0, built for OBS 33. Tested on Windows and on Ubuntu 26.04 (WSL); the macOS package is built from the same code but untested.
+**Status:** version 0.1.1, built for OBS 33. Tested on Windows and on Ubuntu 26.04 (WSL); the macOS package is built from the same code but untested.
 
 ### Download and install
 
