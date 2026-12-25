@@ -35,6 +35,8 @@ with this program. If not, see <https://www.gnu.org/licenses/>
 #include <math.h>
 #include <string.h>
 
+#include "canvas-color.h"
+
 #define S_WIDTH "width"
 #define S_HEIGHT "height"
 #define S_AUDIO "audio_source"
@@ -58,6 +60,7 @@ with this program. If not, see <https://www.gnu.org/licenses/>
 struct voicebox {
 	obs_source_t *source;
 	gs_effect_t *effect;
+	gs_texrender_t *out; // solo con lienzo de 10 bits (canvas-color.h)
 	gs_eparam_t *p_size, *p_nivel, *p_tiempo, *p_demo, *p_buttons, *p_mode, *p_color, *p_scale, *p_glow, *p_scan,
 		*p_curve, *p_panel;
 
@@ -309,11 +312,10 @@ static void voicebox_destroy(void *data)
 {
 	struct voicebox *vb = data;
 	disconnect_audio(vb);
-	if (vb->effect) {
-		obs_enter_graphics();
-		gs_effect_destroy(vb->effect);
-		obs_leave_graphics();
-	}
+	obs_enter_graphics();
+	gs_texrender_destroy(vb->out);
+	gs_effect_destroy(vb->effect);
+	obs_leave_graphics();
 	pthread_mutex_destroy(&vb->mutex);
 	bfree(vb->audio_name);
 	bfree(vb);
@@ -346,11 +348,16 @@ static void voicebox_render(void *data, gs_effect_t *unused)
 	gs_effect_set_float(vb->p_curve, vb->curve);
 	gs_effect_set_float(vb->p_panel, vb->panel);
 
+	const bool converted = canvas_begin(&vb->out, vb->width, vb->height);
+	// La mezcla se pide completa: en un lienzo HDR, OBS llama aquí con la mezcla apagada
 	gs_blend_state_push();
-	gs_blend_function(GS_BLEND_SRCALPHA, GS_BLEND_INVSRCALPHA);
+	gs_enable_blending(true);
+	gs_blend_function_separate(GS_BLEND_SRCALPHA, GS_BLEND_INVSRCALPHA, GS_BLEND_ONE, GS_BLEND_INVSRCALPHA);
 	while (gs_effect_loop(vb->effect, "Draw"))
 		gs_draw_sprite(NULL, 0, vb->width, vb->height);
 	gs_blend_state_pop();
+	if (converted)
+		canvas_end(vb->out);
 }
 
 static uint32_t voicebox_get_width(void *data)
