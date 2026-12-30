@@ -18,7 +18,7 @@ Escucha directamente una fuente de audio (tu micrófono): no hace falta ningún 
 
 También existe como shader para obs-shaderfilter en [Schnusky Retro TV](https://github.com/hjmeneses/schnusky-retro-tv), si no quieres instalar un plugin.
 
-**Estado:** versión 0.1.2, compilada para OBS 33. Probada en Windows y en Ubuntu 26.04 (WSL); el paquete de macOS sale del mismo código pero no se ha probado.
+**Estado:** versión 0.1.3, compilada para OBS 33. Probada en Windows y en Ubuntu 26.04 (WSL); el paquete de macOS sale del mismo código pero no se ha probado.
 
 ## Descarga e instalación
 
@@ -75,7 +75,7 @@ It listens to an audio source (your microphone) directly: no other plugin needed
 
 It also exists as a shader for obs-shaderfilter in [Schnusky Retro TV](https://github.com/hjmeneses/schnusky-retro-tv), if you would rather not install a plugin.
 
-**Status:** version 0.1.2, built for OBS 33. Tested on Windows and on Ubuntu 26.04 (WSL); the macOS package is built from the same code but untested.
+**Status:** version 0.1.3, built for OBS 33. Tested on Windows and on Ubuntu 26.04 (WSL); the macOS package is built from the same code but untested.
 
 ### Download and install
 
